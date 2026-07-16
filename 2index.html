@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biz haqimizda — NovaTech</title>
+<style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        background: linear-gradient(160deg, #050b1f 0%, #0b1638 45%, #0f1f4d 100%);
+        color: #eaf0ff;
+        overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 22px 50px;
+        position: sticky;
+        top: 0;
+        background: rgba(5, 11, 31, 0.75);
+        backdrop-filter: blur(10px);
+        z-index: 100;
+        border-bottom: 1px solid rgba(90, 150, 255, 0.15);
+    }
+
+    .navbar__logo {
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+    }
+    .navbar__logo span { color: #4cc9f0; }
+
+    .navbar__menu {
+        list-style: none;
+        display: flex;
+        gap: 32px;
+    }
+
+    .navbar__link {
+        font-size: 15px;
+        font-weight: 500;
+        position: relative;
+        padding-bottom: 4px;
+        transition: color 0.3s ease;
+    }
+
+    .navbar__link::after {
+        content: '';
+        position: absolute;
+        left: 0; bottom: 0;
+        width: 0%;
+        height: 2px;
+        background: #4cc9f0;
+        transition: width 0.3s ease;
+    }
+
+    .navbar__link:hover::after,
+    .navbar__link--active::after {
+        width: 100%;
+    }
+
+    .navbar__link:hover { color: #4cc9f0; }
+
+    /* ===== BUTTONS (animatsiyali) ===== */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+        padding: 14px 30px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+
+    .btn--secondary {
+        background: transparent;
+        color: #eaf0ff;
+        border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .btn--primary {
+        background: linear-gradient(135deg, #3a86ff, #4cc9f0);
+        color: #04122e;
+        box-shadow: 0 4px 20px rgba(76, 201, 240, 0.35);
+    }
+
+    .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(76, 201, 240, 0.5);
+    }
+
+    .btn:active {
+        transform: scale(0.94);
+    }
+
+    /* Bosilganda "ripple" effekt */
+    .btn .ripple {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.5);
+        transform: scale(0);
+        animation: ripple-anim 0.6s linear;
+        pointer-events: none;
+    }
+
+    @keyframes ripple-anim {
+        to { transform: scale(4); opacity: 0; }
+    }
+
+    /* ===== HERO ===== */
+    .page-hero {
+        max-width: 800px;
+        margin: 60px auto 40px;
+        text-align: center;
+        padding: 0 20px;
+        animation: fadeUp 1s ease both;
+    }
+
+    .page-hero__breadcrumb {
+        font-size: 14px;
+        opacity: 0.6;
+        margin-bottom: 14px;
+    }
+    .page-hero__breadcrumb span { margin: 0 6px; }
+
+    .page-hero__title {
+        font-size: 42px;
+        font-weight: 800;
+        line-height: 1.3;
+    }
+    .page-hero__title span {
+        background: linear-gradient(135deg, #4cc9f0, #3a86ff);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .page-hero__subtitle {
+        margin-top: 16px;
+        font-size: 18px;
+        opacity: 0.75;
+    }
+
+    @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== STORY (rasm + matn) ===== */
+    .story {
+        padding: 60px 50px 100px;
+    }
+
+    .story__container {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+    }
+
+    .story__image-box {
+        position: relative;
+        opacity: 0;
+        transform: translateX(-40px);
+        transition: all 0.8s ease;
+    }
+    .story__image-box.in-view {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    .story__img {
+        width: 100%;
+        border-radius: 20px;
+        display: block;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(76,201,240,0.15);
+        transition: transform 0.5s ease, box-shadow 0.5s ease;
+    }
+    .story__image-box:hover .story__img {
+        transform: scale(1.02) translateY(-5px);
+        box-shadow: 0 25px 70px rgba(76,201,240,0.35), 0 0 0 1px rgba(76,201,240,0.3);
+    }
+
+    .story__badge {
+        position: absolute;
+        bottom: -20px;
+        right: -20px;
+        background: linear-gradient(135deg, #3a86ff, #4cc9f0);
+        color: #04122e;
+        padding: 16px 26px;
+        border-radius: 14px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(76,201,240,0.4);
+    }
+    .story__badge h3 { font-size: 26px; }
+    .story__badge p { font-size: 12px; margin-top: 2px; }
+
+    .story__content {
+        opacity: 0;
+        transform: translateX(40px);
+        transition: all 0.8s ease;
+    }
+    .story__content.in-view {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    .eyebrow {
+        display: inline-block;
+        color: #4cc9f0;
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+    }
+
+    .section-title {
+        font-size: 30px;
+        font-weight: 800;
+        line-height: 1.3;
+    }
+
+    .story__text {
+        margin: 18px 0;
+        line-height: 1.8;
+        opacity: 0.8;
+        font-size: 15.5px;
+    }
+
+    .story__points {
+        margin-top: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .story__point {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 500;
+    }
+    .story__point span {
+        color: #4cc9f0;
+        font-weight: 700;
+    }
+
+    /* ===== MISSION ===== */
+    .mission {
+        padding: 90px 50px;
+        background: rgba(255,255,255,0.02);
+        border-top: 1px solid rgba(255,255,255,0.05);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .section-title--center { text-align: center; margin-bottom: 45px; }
+
+    .mission__grid {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+    }
+
+    .mission__card {
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(255,255,255,0.08);
+        padding: 32px 24px;
+        border-radius: 18px;
+        text-align: center;
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.6s ease, transform 0.3s ease, background 0.3s ease;
+    }
+    .mission__card.in-view { opacity: 1; transform: translateY(0); }
+
+    .mission__card:hover {
+        transform: translateY(-8px);
+        background: rgba(76,201,240,0.08);
+        border-color: rgba(76,201,240,0.4);
+    }
+
+    .mission__icon { font-size: 36px; margin-bottom: 16px; }
+    .mission__card h3 { margin-bottom: 10px; font-size: 18px; }
+    .mission__card p { font-size: 14px; opacity: 0.7; line-height: 1.6; }
+
+    /* ===== STATS ===== */
+    .stats {
+        display: flex;
+        justify-content: center;
+        gap: 80px;
+        padding: 80px 20px;
+        flex-wrap: wrap;
+    }
+
+    .stats__item {
+        text-align: center;
+        opacity: 0;
+        transform: scale(0.8);
+        transition: all 0.6s ease;
+    }
+    .stats__item.in-view { opacity: 1; transform: scale(1); }
+
+    .stats__number {
+        font-size: 44px;
+        font-weight: 800;
+        background: linear-gradient(135deg, #4cc9f0, #3a86ff);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+    .stats__label { opacity: 0.65; margin-top: 6px; font-size: 14px; }
+
+    /* ===== CTA ===== */
+    .cta-banner {
+        margin: 0 50px 80px;
+        padding: 70px 40px;
+        text-align: center;
+        border-radius: 24px;
+        background: linear-gradient(135deg, rgba(58,134,255,0.15), rgba(76,201,240,0.15));
+        border: 1px solid rgba(76,201,240,0.25);
+    }
+    .cta-banner h2 { font-size: 30px; margin-bottom: 12px; }
+    .cta-banner p { opacity: 0.75; margin-bottom: 26px; }
+
+    /* ===== FOOTER ===== */
+    .footer {
+        padding: 60px 50px 30px;
+        border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer__container {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+    }
+    .footer__logo { font-size: 22px; margin-bottom: 14px; }
+    .footer__logo span { color: #4cc9f0; }
+    .footer__info p { opacity: 0.7; margin-bottom: 8px; font-size: 14.5px; }
+
+    .footer__form h4 { margin-bottom: 16px; }
+    .footer__input, .footer__textarea {
+        width: 100%;
+        padding: 12px 16px;
+        margin-bottom: 12px;
+        border-radius: 10px;
+        border: 1px solid rgba(255,255,255,0.15);
+        background: rgba(255,255,255,0.04);
+        color: #eaf0ff;
+        font-size: 14px;
+    }
+    .footer__input::placeholder, .footer__textarea::placeholder { color: rgba(255,255,255,0.4); }
+
+    .footer__bottom {
+        text-align: center;
+        margin-top: 40px;
+        opacity: 0.5;
+        font-size: 13px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+        .story__container { grid-template-columns: 1fr; }
+        .mission__grid { grid-template-columns: 1fr 1fr; }
+        .footer__container { grid-template-columns: 1fr; }
+        .navbar__menu { display: none; }
+    }
+    @media (max-width: 500px) {
+        .mission__grid { grid-template-columns: 1fr; }
+        .navbar { padding: 18px 20px; }
+        .page-hero__title { font-size: 30px; }
+    }
+</style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar__logo">Nova<span>Tech</span></div>
+        <ul class="navbar__menu">
+            <li><a href="index.html#about" class="navbar__link navbar__link--active">Biz haqimizda</a></li>
+            <li><a href="index.html#services" class="navbar__link">Yo'nalishlar</a></li>
+            <li><a href="index.html#stats" class="navbar__link">Statistika</a></li>
+            <li><a href="index.html#team" class="navbar__link">Jamoa</a></li>
+            <li><a href="index.html#contact" class="navbar__link">Aloqa</a></li>
+        </ul>
+        <button class="btn btn--secondary">Kirish</button>
+    </nav>
+
+    <div class="page-hero">
+        <p class="page-hero__breadcrumb">Bosh sahifa <span>/</span> Biz haqimizda</p>
+        <h1 class="page-hero__title">Kelajakni bugundan <span>quramiz</span></h1>
+        <p class="page-hero__subtitle">2018-yildan buyon yoshlarni zamonaviy IT kasblariga tayyorlab kelayotgan akademiya.</p>
+    </div>
+
+    <section class="story">
+        <div class="story__container">
+            <div class="story__image-box">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=700&q=80" alt="Bizning tarixi" class="story__img">
+                <div class="story__badge">
+                    <h3>2018</h3>
+                    <p>Tashkil topgan yil</p>
+                </div>
+            </div>
+            <div class="story__content">
+                <span class="eyebrow">Bizning tariximiz</span>
+                <h2 class="section-title">Nazariyadan amaliyotga — bitta akademiyada</h2>
+                <p class="story__text">NovaTech akademiyasi xalqaro standartlar asosida dasturlash va dizayn yo'nalishlarini o'rgatib kelmoqda. Har bir kurs real loyihalar, portfolio yaratish va amaliy tajribaga qurilgan.</p>
+                <p class="story__text">Bugungi kunga kelib 1000 dan ortiq bitiruvchimiz IT sohasida muvaffaqiyatli faoliyat yuritmoqda — va bu son har oy o'sib bormoqda.</p>
+                <div class="story__points">
+                    <div class="story__point"><span>✓</span> Amaliyotga asoslangan dasturlar</div>
+                    <div class="story__point"><span>✓</span> Sohaning yetakchi mentorlari</div>
+                    <div class="story__point"><span>✓</span> Bitiruvchilarni ishga joylashtirish</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mission">
+        <h2 class="section-title section-title--center">Missiya va Qadriyatlarimiz</h2>
+        <div class="mission__grid">
+            <div class="mission__card">
+                <div class="mission__icon">🎯</div>
+                <h3>Missiyamiz</h3>
+                <p>Har bir o'quvchini zamonaviy texnologiyalar bilan qurollantirib, xalqaro bozorda raqobatbardosh mutaxassisga aylantirish.</p>
+            </div>
+            <div class="mission__card">
+                <div class="mission__icon">💡</div>
+                <h3>Sifat</h3>
+                <p>Har bir dars amaliy loyihalar va real vaziyatlarga asoslangan, nazariya esa amaliyotni qo'llab-quvvatlaydi.</p>
+            </div>
+            <div class="mission__card">
+                <div class="mission__icon">🤝</div>
+                <h3>Individual yondashuv</h3>
+                <p>Kichik guruhlar va shaxsiy mentorlik orqali har bir o'quvchining ehtiyojiga alohida e'tibor qaratamiz.</p>
+            </div>
+            <div class="mission__card">
+                <div class="mission__icon">🚀</div>
+                <h3>Kelajakka yo'l</h3>
+                <p>Bitiruvchilarimizni nafaqat bilim, balki portfolio va ish tajribasi bilan ham ta'minlaymiz.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stats__item"><h3 class="stats__number">1000+</h3><p class="stats__label">Bitiruvchilar</p></div>
+        <div class="stats__item"><h3 class="stats__number">50+</h3><p class="stats__label">Mentorlar</p></div>
+        <div class="stats__item"><h3 class="stats__number">95%</h3><p class="stats__label">Ishga joylashish</p></div>
+        <div class="stats__item"><h3 class="stats__number">8</h3><p class="stats__label">Yillik tajriba</p></div>
+    </section>
+
+    <section class="cta-banner">
+        <h2>Siz ham NovaTech oilasiga qo'shiling</h2>
+        <p>Kelajagingizni bugundan qura boshlang — bizning yo'nalishlarimizdan birini tanlang.</p>
+        <a href="index.html#services" class="btn btn--primary">Kurslarni ko'rish</a>
+    </section>
+
+    <footer id="contact" class="footer">
+        <div class="footer__container">
+            <div class="footer__info">
+                <h3 class="footer__logo">Nova<span>Tech</span></h3>
+                <p>Kelajakni bugun biz bilan quring. Savollaringiz bo'lsa, xabar qoldiring.</p>
+                <p>📍 Toshkent sh., Chilonzor t.</p>
+                <p>📞 +998 (50) 101 90 52</p>
+            </div>
+            <form class="footer__form">
+                <h4>Bizga yozing</h4>
+                <input type="text" placeholder="Ismingiz" class="footer__input" required>
+                <input type="email" placeholder="Emailingiz" class="footer__input" required>
+                <textarea placeholder="Xabaringiz" class="footer__textarea" rows="4" required></textarea>
+                <button type="submit" class="btn btn--primary">Yuborish</button>
+            </form>
+        </div>
+        <div class="footer__bottom">
+            <p>&copy; 2026 NovaTech. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+<script>
+    // Skroll paytida elementlarni animatsiya bilan chiqarish
+    const revealEls = document.querySelectorAll('.story__image-box, .story__content, .mission__card, .stats__item');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('in-view');
+        });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => observer.observe(el));
+
+    // Tugma bosilganda "ripple" animatsiya effekti
+    document.querySelectorAll('.btn').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            const rect = btn.getBoundingClientRect();
+            const ripple = document.createElement('span');
+            const size = Math.max(rect.width, rect.height);
+            ripple.className = 'ripple';
+            ripple.style.width = ripple.style.height = size + 'px';
+            ripple.style.left = (e.clientX - rect.left - size/2) + 'px';
+            ripple.style.top = (e.clientY - rect.top - size/2) + 'px';
+            btn.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 600);
+        });
+    });
+</script>
+
+</body>
+</html>

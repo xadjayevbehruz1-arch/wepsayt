@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jamoa — NovaTech Premium v2.0</title>
+<link rel="stylesheet" href="main.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0D1117;
+    --ink-2:#151B24;
+    --card:#1A212C;
+    --line:#28313F;
+    --text:#E6E8EB;
+    --muted:#8B93A7;
+    --teal:#2DD4BF;
+    --amber:#F2B84B;
+  }
+
+  .team-page{background:var(--ink);color:var(--text);font-family:'Inter',sans-serif;}
+
+  .team-hero{
+    padding:120px 8vw 64px;
+    border-bottom:1px solid var(--line);
+    background:
+      radial-gradient(600px 300px at 85% 0%, rgba(45,212,191,.10), transparent 70%),
+      var(--ink);
+  }
+  .team-hero__eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:.8rem;
+    color:var(--teal);
+    letter-spacing:.04em;
+  }
+  .team-hero__eyebrow::before{content:"$ "; color:var(--muted);}
+  .team-hero h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:clamp(2.1rem,4.2vw,3.4rem);
+    line-height:1.1;
+    margin:.5rem 0 1rem;
+    max-width:16ch;
+  }
+  .team-hero h1 span{color:var(--teal);}
+  .team-hero p{
+    color:var(--muted);
+    max-width:56ch;
+    font-size:1.05rem;
+    line-height:1.6;
+  }
+  .team-hero__stats{
+    display:flex;
+    gap:2.5rem;
+    margin-top:2.5rem;
+    flex-wrap:wrap;
+  }
+  .team-hero__stats div strong{
+    display:block;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:1.6rem;
+    color:var(--text);
+  }
+  .team-hero__stats div span{
+    font-family:'JetBrains Mono',monospace;
+    font-size:.72rem;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:.06em;
+  }
+
+  .team-filter{
+    display:flex;
+    gap:.6rem;
+    flex-wrap:wrap;
+    padding:40px 8vw 0;
+    font-family:'JetBrains Mono',monospace;
+  }
+  .team-filter__btn{
+    background:var(--ink-2);
+    border:1px solid var(--line);
+    color:var(--muted);
+    padding:.5rem 1rem;
+    border-radius:999px;
+    font-size:.8rem;
+    cursor:pointer;
+    transition:.2s;
+  }
+  .team-filter__btn:hover{color:var(--text); border-color:var(--teal);}
+  .team-filter__btn.is-active{
+    background:var(--teal);
+    color:#0D1117;
+    border-color:var(--teal);
+    font-weight:600;
+  }
+
+  .team-grid2{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(280px,1fr));
+    gap:1.5rem;
+    padding:32px 8vw 100px;
+  }
+
+  .mentor-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    transition:transform .25s ease, border-color .25s ease;
+  }
+  .mentor-card:hover{transform:translateY(-4px); border-color:var(--teal);}
+
+  .mentor-card__bar{
+    display:flex;
+    align-items:center;
+    gap:.5rem;
+    padding:.6rem .8rem;
+    background:var(--ink-2);
+    border-bottom:1px solid var(--line);
+  }
+  .mentor-card__dot{width:9px;height:9px;border-radius:50%;background:var(--line);}
+  .mentor-card__dot:nth-child(1){background:#F2555A;}
+  .mentor-card__dot:nth-child(2){background:var(--amber);}
+  .mentor-card__dot:nth-child(3){background:var(--teal);}
+  .mentor-card__file{
+    margin-left:.4rem;
+    font-family:'JetBrains Mono',monospace;
+    font-size:.72rem;
+    color:var(--muted);
+  }
+
+  .mentor-card__img{
+    width:100%;
+    aspect-ratio:4/3;
+    object-fit:cover;
+    filter:grayscale(20%);
+    display:block;
+  }
+
+  .mentor-card__body{padding:1.1rem 1.2rem 1.4rem;}
+  .mentor-card__name{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:1.15rem;
+    font-weight:600;
+    margin:0 0 .15rem;
+  }
+  .mentor-card__role{
+    color:var(--teal);
+    font-size:.85rem;
+    font-weight:500;
+    margin:0 0 .7rem;
+  }
+  .mentor-card__bio{
+    color:var(--muted);
+    font-size:.88rem;
+    line-height:1.55;
+    margin:0 0 1rem;
+  }
+  .mentor-card__tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:.4rem;
+  }
+  .mentor-card__tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:.68rem;
+    color:var(--amber);
+    background:rgba(242,184,74,.08);
+    border:1px solid rgba(242,184,74,.25);
+    padding:.2rem .5rem;
+    border-radius:5px;
+  }
+
+  .team-cta{
+    text-align:center;
+    padding:0 8vw 110px;
+  }
+  .team-cta p{color:var(--muted); margin-bottom:1.2rem;}
+
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(24px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  @keyframes floatIn{
+    from{opacity:0; transform:translateY(14px) scale(.98);}
+    to{opacity:1; transform:translateY(0) scale(1);}
+  }
+  @keyframes blink{
+    0%,100%{opacity:1;}
+    50%{opacity:.15;}
+  }
+  @keyframes typeLine{
+    from{width:0;}
+    to{width:100%;}
+  }
+
+  .team-hero__eyebrow{
+    display:inline-block;
+    overflow:hidden;
+    white-space:nowrap;
+    border-right:2px solid var(--teal);
+    animation:typeLine 1.1s steps(20,end) forwards, blink .8s step-end infinite 1.1s;
+  }
+
+  .team-hero h1{
+    opacity:0;
+    animation:fadeUp .7s ease-out .35s forwards;
+  }
+  .team-hero p{
+    opacity:0;
+    animation:fadeUp .7s ease-out .55s forwards;
+  }
+  .team-hero__stats{
+    opacity:0;
+    animation:fadeUp .7s ease-out .75s forwards;
+  }
+
+  .team-filter{
+    opacity:0;
+    animation:fadeUp .6s ease-out .9s forwards;
+  }
+  .team-filter__btn:active{transform:scale(.94);}
+
+  .mentor-card{
+    opacity:0;
+    animation:floatIn .6s ease-out forwards;
+    animation-play-state:paused;
+  }
+  .mentor-card.is-visible{animation-play-state:running;}
+
+  .mentor-card__img{transition:transform .5s ease;}
+  .mentor-card:hover .mentor-card__img{transform:scale(1.06);}
+
+  .mentor-card__dot:nth-child(3){animation:blink 2.2s ease-in-out infinite;}
+
+  .mentor-card__tag{transition:transform .2s ease, border-color .2s ease;}
+  .mentor-card:hover .mentor-card__tag{border-color:var(--teal);}
+  .mentor-card__tag:hover{transform:translateY(-2px);}
+
+  .team-cta{
+    opacity:0;
+    animation:fadeUp .7s ease-out forwards;
+    animation-play-state:paused;
+  }
+  .team-cta.is-visible{animation-play-state:running;}
+
+  .btn--primary{transition:transform .2s ease, box-shadow .2s ease;}
+  .btn--primary:hover{transform:translateY(-2px); box-shadow:0 8px 20px rgba(45,212,191,.25);}
+
+  @media (prefers-reduced-motion: reduce){
+    .mentor-card, .team-hero h1, .team-hero p, .team-hero__stats, .team-filter, .team-cta, .team-hero__eyebrow{
+      animation:none !important;
+      opacity:1 !important;
+      border-right:none !important;
+      width:auto !important;
+    }
+    .mentor-card:hover{transform:none;}
+    .mentor-card__img{transition:none;}
+    .mentor-card:hover .mentor-card__img{transform:none;}
+  }
+</style>
+</head>
+<body class="team-page">
+
+  <header class="hero" style="padding-bottom:0;">
+    <nav class="navbar">
+      <div class="navbar__logo">Nova<span>Tech</span></div>
+      <ul class="navbar__menu">
+        <li><a href="/index.html#about" class="navbar__link">Biz haqimizda</a></li>
+        <li><a href="./2index.html" class="navbar__link">Yo'nalishlar</a></li>
+        <li><a href="/3index.html" class="navbar__link">Statistika</a></li>
+        <li><a href="/4index.html" class="navbar__link" aria-current="page">Jamoa</a></li>
+        <li><a href="/index.html#contact" class="navbar__link">Aloqa</a></li>
+      </ul>
+      <button class="btn btn--secondary">Kirish</button>
+    </nav>
+  </header>
+
+  <section class="team-hero">
+    <span class="team-hero__eyebrow">jamoa --list --all</span>
+    <h1>Sizni o'qitadigan <span>amaliyotchi</span> mutaxassislar</h1>
+    <p>Har bir mentorimiz kurs dasturini yozishdan oldin, shu sohada yillab ishlab kelgan. Nazariyani emas — real loyihalarda sinalgan tajribani ulashadi.</p>
+    <div class="team-hero__stats">
+      <div><strong>8</strong><span>Mentor</span></div>
+      <div><strong>3</strong><span>Yo'nalish</span></div>
+      <div><strong>6+ yil</strong><span>O'rtacha tajriba</span></div>
+    </div>
+  </section>
+
+  <div class="team-filter" role="group" aria-label="Yo'nalish bo'yicha filtr">
+    <button class="team-filter__btn is-active" data-filter="all">barchasi</button>
+    <button class="team-filter__btn" data-filter="frontend">frontend</button>
+    <button class="team-filter__btn" data-filter="backend">backend</button>
+    <button class="team-filter__btn" data-filter="design">dizayn</button>
+  </div>
+
+  <section class="team-grid2" id="mentorGrid">
+
+    <article class="mentor-card" data-category="frontend">
+      <div class="mentor-card__bar">
+        <span class="mentor-card__dot"></span><span class="mentor-card__dot"></span><span class="mentor-card__dot"></span>
+        <span class="mentor-card__file">asror.dev</span>
+      </div>
+      <img class="mentor-card__img" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80" alt="Asror Ibrohimov">
+      <div class="mentor-card__body">
+        <h3 class="mentor-card__name">Asror Ibrohimov</h3>
+        <p class="mentor-card__role">Senior Frontend Engineer</p>
+        <p class="mentor-card__bio">6 yildan ortiq React ekotizimida ishlagan, yirik fintech loyihalarida frontend arxitekturasini qurgan.</p>
+        <div class="mentor-card__tags">
+          <span class="mentor-card__tag">React</span>
+          <span class="mentor-card__tag">TypeScript</span>
+          <span class="mentor-card__tag">Next.js</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="mentor-card" data-category="design">
+      <div class="mentor-card__bar">
+        <span class="mentor-card__dot"></span><span class="mentor-card__dot"></span><span class="mentor-card__dot"></span>
+        <span class="mentor-card__file">malika.fig</span>
+      </div>
+      <img class="mentor-card__img" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=500&q=80" alt="Malika Alieva">
+      <div class="mentor-card__body">
+        <h3 class="mentor-card__name">Malika Alieva</h3>
+        <p class="mentor-card__role">Lead UI/UX Designer</p>
+        <p class="mentor-card__bio">Mobil va veb-mahsulotlar uchun foydalanuvchi tadqiqotidan tortib pixel-perfect dizaynlargacha rahbarlik qiladi.</p>
+        <div class="mentor-card__tags">
+          <span class="mentor-card__tag">Figma</span>
+          <span class="mentor-card__tag">UX Research</span>
+          <span class="mentor-card__tag">Design System</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="mentor-card" data-category="backend">
+      <div class="mentor-card__bar">
+        <span class="mentor-card__dot"></span><span class="mentor-card__dot"></span><span class="mentor-card__dot"></span>
+        <span class="mentor-card__file">rustam.py</span>
+      </div>
+      <img class="mentor-card__img" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&q=80" alt="Rustam Umarov">
+      <div class="mentor-card__body">
+        <h3 class="mentor-card__name">Rustam Umarov</h3>
+        <p class="mentor-card__role">Senior Python Developer</p>
+        <p class="mentor-card__bio">Django va FastAPI asosida yuqori yuklamali servislar qurgan, ma'lumotlar bazasi optimizatsiyasi bo'yicha ekspert.</p>
+        <div class="mentor-card__tags">
+          <span class="mentor-card__tag">Python</span>
+          <span class="mentor-card__tag">Django</span>
+          <span class="mentor-card__tag">PostgreSQL</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="mentor-card" data-category="backend">
+      <div class="mentor-card__bar">
+        <span class="mentor-card__dot"></span><span class="mentor-card__dot"></span><span class="mentor-card__dot"></span>
+        <span class="mentor-card__file">nodira.js</span>
+      </div>
+      <img class="mentor-card__img" src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=500&q=80" alt="Nodira Yusupova">
+      <div class="mentor-card__body">
+        <h3 class="mentor-card__name">Nodira Yusupova</h3>
+        <p class="mentor-card__role">Backend Engineer</p>
+        <p class="mentor-card__bio">Node.js va mikroservis arxitekturasi bo'yicha 5 yillik tajriba, xalqaro startaplarda ishlagan.</p>
+        <div class="mentor-card__tags">
+          <span class="mentor-card__tag">Node.js</span>
+          <span class="mentor-card__tag">Docker</span>
+          <span class="mentor-card__tag">MongoDB</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="mentor-card" data-category="frontend">
+      <div class="mentor-card__bar">
+        <span class="mentor-card__dot"></span><span class="mentor-card__dot"></span><span class="mentor-card__dot"></span>
+        <span class="mentor-card__file">jasur.tsx</span>
+      </div>
+      <img class="mentor-card__img" src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=500&q=80" alt="Jasur Qodirov">
+      <div class="mentor-card__body">
+        <h3 class="mentor-card__name">Jasur Qodirov</h3>
+        <p class="mentor-card__role">Frontend Developer</p>
+        <p class="mentor-card__bio">Animatsiyalar va interaktiv interfeyslarga ixtisoslashgan, ilgari kreativ agentlikda ishlagan.</p>
+        <div class="mentor-card__tags">
+          <span class="mentor-card__tag">React</span>
+          <span class="mentor-card__tag">GSAP</span>
+          <span class="mentor-card__tag">Tailwind</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="mentor-card" data-category="design">
+      <div class="mentor-card__bar">
+        <span class="mentor-card__dot"></span><span class="mentor-card__dot"></span><span class="mentor-card__dot"></span>
+        <span class="mentor-card__file">sevinch.fig</span>
+      </div>
+      <img class="mentor-card__img" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=500&q=80" alt="Sevinch Nazarova">
+      <div class="mentor-card__body">
+        <h3 class="mentor-card__name">Sevinch Nazarova</h3>
+        <p class="mentor-card__role">Product Designer</p>
+        <p class="mentor-card__bio">Mahsulot strategiyasi va vizual dizaynni birlashtirgan holda ishlaydi, e-commerce loyihalarida tajribali.</p>
+        <div class="mentor-card__tags">
+          <span class="mentor-card__tag">Figma</span>
+          <span class="mentor-card__tag">Prototyping</span>
+          <span class="mentor-card__tag">Branding</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="mentor-card" data-category="backend">
+      <div class="mentor-card__bar">
+        <span class="mentor-card__dot"></span><span class="mentor-card__dot"></span><span class="mentor-card__dot"></span>
+        <span class="mentor-card__file">bekzod.yml</span>
+      </div>
+      <img class="mentor-card__img" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80" alt="Bekzod Tursunov">
+      <div class="mentor-card__body">
+        <h3 class="mentor-card__name">Bekzod Tursunov</h3>
+        <p class="mentor-card__role">Backend / DevOps Engineer</p>
+        <p class="mentor-card__bio">CI/CD quvurlari va bulutli infratuzilma bo'yicha mutaxassis, ishlab chiqarish muhitida barqarorlikni ta'minlaydi.</p>
+        <div class="mentor-card__tags">
+          <span class="mentor-card__tag">Kubernetes</span>
+          <span class="mentor-card__tag">AWS</span>
+          <span class="mentor-card__tag">CI/CD</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="mentor-card" data-category="frontend">
+      <div class="mentor-card__bar">
+        <span class="mentor-card__dot"></span><span class="mentor-card__dot"></span><span class="mentor-card__dot"></span>
+        <span class="mentor-card__file">feruza.css</span>
+      </div>
+      <img class="mentor-card__img" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=500&q=80" alt="Feruza Rashidova">
+      <div class="mentor-card__body">
+        <h3 class="mentor-card__name">Feruza Rashidova</h3>
+        <p class="mentor-card__role">Frontend Developer</p>
+        <p class="mentor-card__bio">Responsive va tezkor interfeyslar yaratishga ixtisoslashgan, ochiq manba loyihalarida faol qatnashadi.</p>
+        <div class="mentor-card__tags">
+          <span class="mentor-card__tag">HTML/CSS</span>
+          <span class="mentor-card__tag">Vue</span>
+          <span class="mentor-card__tag">Accessibility</span>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+  <div class="team-cta">
+    <p>Jamoamizga qo'shilishni yoki mentorlarimiz haqida ko'proq bilishni xohlaysizmi?</p>
+    <button class="btn btn--primary" style="background:var(--teal); color:#0D1117; border:none;" onclick="location.href='/index.html#contact'">Biz bilan bog'laning</button>
+  </div>
+
+  <footer id="contact" class="footer">
+    <div class="footer__container">
+      <div class="footer__info">
+        <h3 class="footer__logo">Nova<span>Tech</span></h3>
+        <p>Kelajakni bugun biz bilan quring. Savollaringiz bo'lsa, xabar qoldiring.</p>
+        <p>📍 Toshkent sh., Chilonzor t.</p>
+        <p>📞 +998 (50) 101 90 52</p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; 2026 NovaTech. Barcha huquqlar himoyalangan.</p>
+    </div>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.team-filter__btn');
+    const cards = document.querySelectorAll('.mentor-card');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          const show = filter === 'all' || card.dataset.category === filter;
+          card.style.display = show ? '' : 'none';
+        });
+      });
+    });
+
+    
+    const revealTargets = document.querySelectorAll('.mentor-card, .team-cta');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+          if (entry.isIntersecting) {
+            entry.target.style.animationDelay = (i % 4) * 0.08 + 's';
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      revealTargets.forEach(el => observer.observe(el));
+    } else {
+      revealTargets.forEach(el => el.classList.add('is-visible'));
+    }
+  </script>
+
+</body>
+</html>
