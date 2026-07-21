@@ -1,13 +1,13 @@
-/* Barcha tugmalar uchun umumiy tuzatish */
+
 .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    white-space: nowrap;      /* matn ikkinchi qatorga tushib ketmasin */
-    padding: 14px 28px;       /* matn atrofida yetarli joy */
+    white-space: nowrap;     
+    padding: 14px 28px;       
     line-height: 1.2;
-    box-sizing: border-box;   /* padding o'lchamga qo'shilib ketmasin */
-    min-width: max-content;   /* tugma matndan kichik bo'lib qolmasin */
+    box-sizing: border-box;   
+    min-width: max-content;  
     overflow: visible;
 }
 
@@ -18,7 +18,7 @@
     min-height: 48px;
 }
 
-/* Agar navbar ichidagi tugma bo'lsa */
+
 .navbar {
     display: flex;
     align-items: center;
@@ -28,5 +28,5 @@
 }
 
 .navbar .btn {
-    flex-shrink: 0;   /* tugma siqilib, matn tashqariga chiqib ketmasin */
+    flex-shrink: 0;   
 }

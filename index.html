@@ -11,14 +11,23 @@
     <header class="hero">
         <nav class="navbar">
             <div class="navbar__logo">Nova<span>Tech</span></div>
-            <ul class="navbar__menu">
+
+            <div class="navbar__overlay" id="navbarOverlay"></div>
+
+            <ul class="navbar__menu" id="navbarMenu">
                 <li><a href="#about" class="navbar__link">Biz haqimizda</a></li>
                 <li><a href="./2index.html" class="navbar__link">Yo'nalishlar</a></li>
                 <li><a href="/3index.html" class="navbar__link">Statistika</a></li>
                 <li><a href="/4index.html" class="navbar__link">Jamoa</a></li>
                 <li><a href="/5index.html" class="navbar__link">Aloqa</a></li>
+                <li><button class="btn btn--secondary">Kirish</button></li>
             </ul>
-            <button class="btn btn--secondary">Kirish</button>
+
+            <button class="navbar__burger" id="navbarBurger" aria-label="Menyu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
         </nav>
         
         <div class="hero__container">
@@ -171,6 +180,51 @@
             <p>&copy; 2026 NovaTech. Barcha huquqlar himoyalangan.</p>
         </div>
     </footer>
+
+    <script>
+        (function () {
+            var burger = document.getElementById('navbarBurger');
+            var menu = document.getElementById('navbarMenu');
+            var overlay = document.getElementById('navbarOverlay');
+            var body = document.body;
+
+            function openMenu() {
+                menu.classList.add('is-open');
+                overlay.classList.add('is-open');
+                burger.classList.add('is-active');
+                burger.setAttribute('aria-expanded', 'true');
+                body.classList.add('menu-open');
+            }
+
+            function closeMenu() {
+                menu.classList.remove('is-open');
+                overlay.classList.remove('is-open');
+                burger.classList.remove('is-active');
+                burger.setAttribute('aria-expanded', 'false');
+                body.classList.remove('menu-open');
+            }
+
+            burger.addEventListener('click', function () {
+                if (menu.classList.contains('is-open')) {
+                    closeMenu();
+                } else {
+                    openMenu();
+                }
+            });
+
+            overlay.addEventListener('click', closeMenu);
+
+            menu.querySelectorAll('.navbar__link').forEach(function (link) {
+                link.addEventListener('click', closeMenu);
+            });
+
+            window.addEventListener('resize', function () {
+                if (window.innerWidth > 768) {
+                    closeMenu();
+                }
+            });
+        })();
+    </script>
 
 </body>
 </html>

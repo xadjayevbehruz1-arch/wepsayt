@@ -68,6 +68,28 @@
 
     .navbar__link:hover { color: #4cc9f0; }
 
+    /* ===== HAMBURGER MENU ===== */
+    .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 8px;
+        z-index: 200;
+    }
+    .hamburger span {
+        width: 26px;
+        height: 2px;
+        background: #eaf0ff;
+        border-radius: 2px;
+        transition: all 0.3s ease;
+    }
+    .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
     /* ===== BUTTONS (animatsiyali) ===== */
     .btn {
         display: inline-flex;
@@ -159,7 +181,7 @@
         to   { opacity: 1; transform: translateY(0); }
     }
 
-    /* ===== STORY (rasm + matn) ===== */
+    
     .story {
         padding: 60px 50px 100px;
     }
@@ -261,7 +283,7 @@
         font-weight: 700;
     }
 
-    /* ===== MISSION ===== */
+    
     .mission {
         padding: 90px 50px;
         background: rgba(255,255,255,0.02);
@@ -301,7 +323,7 @@
     .mission__card h3 { margin-bottom: 10px; font-size: 18px; }
     .mission__card p { font-size: 14px; opacity: 0.7; line-height: 1.6; }
 
-    /* ===== STATS ===== */
+    
     .stats {
         display: flex;
         justify-content: center;
@@ -381,7 +403,37 @@
         .story__container { grid-template-columns: 1fr; }
         .mission__grid { grid-template-columns: 1fr 1fr; }
         .footer__container { grid-template-columns: 1fr; }
-        .navbar__menu { display: none; }
+
+        .hamburger { display: flex; }
+
+        .navbar__menu {
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 260px;
+            height: 100vh;
+            background: rgba(5, 11, 31, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 100px 40px;
+            gap: 30px;
+            transition: right 0.4s ease;
+            border-left: 1px solid rgba(76,201,240,0.15);
+        }
+        .navbar__menu.open { right: 0; }
+
+        .navbar__menu::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: -1;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+        .navbar__menu.open::before { opacity: 1; pointer-events: auto; }
     }
     @media (max-width: 500px) {
         .mission__grid { grid-template-columns: 1fr; }
@@ -402,6 +454,11 @@
             <li><a href="index.html#contact" class="navbar__link">Aloqa</a></li>
         </ul>
         <button class="btn btn--secondary">Kirish</button>
+        <button class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
     </nav>
 
     <div class="page-hero">
@@ -494,7 +551,22 @@
     </footer>
 
 <script>
-    // Skroll paytida elementlarni animatsiya bilan chiqarish
+    // Mobil hamburger menyu
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.querySelector('.navbar__menu');
+
+    hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        navMenu.classList.toggle('open');
+    });
+
+    navMenu.querySelectorAll('.navbar__link').forEach(link => {
+        link.addEventListener('click', () => {
+            hamburger.classList.remove('active');
+            navMenu.classList.remove('open');
+        });
+    });
+
     const revealEls = document.querySelectorAll('.story__image-box, .story__content, .mission__card, .stats__item');
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -503,7 +575,6 @@
     }, { threshold: 0.15 });
     revealEls.forEach(el => observer.observe(el));
 
-    // Tugma bosilganda "ripple" animatsiya effekti
     document.querySelectorAll('.btn').forEach(btn => {
         btn.addEventListener('click', function(e) {
             const rect = btn.getBoundingClientRect();

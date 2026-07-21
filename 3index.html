@@ -58,6 +58,28 @@
 
     .navbar__link:hover { color: #4cc9f0; }
 
+    /* ===== HAMBURGER MENU ===== */
+    .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 8px;
+        z-index: 200;
+    }
+    .hamburger span {
+        width: 26px;
+        height: 2px;
+        background: #eaf0ff;
+        border-radius: 2px;
+        transition: all 0.3s ease;
+    }
+    .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
     /* ===== BUTTONS ===== */
     .btn {
         display: inline-flex;
@@ -286,8 +308,38 @@
     @media (max-width: 900px) {
         .breakdown__grid { grid-template-columns: 1fr 1fr; }
         .footer__container { grid-template-columns: 1fr; }
-        .navbar__menu { display: none; }
         .chart { height: 180px; }
+
+        .hamburger { display: flex; }
+
+        .navbar__menu {
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 260px;
+            height: 100vh;
+            background: rgba(5, 11, 31, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 100px 40px;
+            gap: 30px;
+            transition: right 0.4s ease;
+            border-left: 1px solid rgba(76,201,240,0.15);
+        }
+        .navbar__menu.open { right: 0; }
+
+        .navbar__menu::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: -1;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+        .navbar__menu.open::before { opacity: 1; pointer-events: auto; }
     }
     @media (max-width: 500px) {
         .breakdown__grid { grid-template-columns: 1fr; }
@@ -307,10 +359,15 @@
             <li><a href="about.html" class="navbar__link">Biz haqimizda</a></li>
             <li><a href="index.html#services" class="navbar__link">Yo'nalishlar</a></li>
             <li><a href="statistika.html" class="navbar__link navbar__link--active">Statistika</a></li>
-            <li><a href="index.html#team" class="navbar__link">Jamoa</a></li>
-            <li><a href="index.html#contact" class="navbar__link">Aloqa</a></li>
+            <li><a href="jamoa.html" class="navbar__link">Jamoa</a></li>
+            <li><a href="aloqa.html" class="navbar__link">Aloqa</a></li>
         </ul>
         <button class="btn btn--secondary">Kirish</button>
+        <button class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
     </nav>
 
     <div class="page-hero">
@@ -429,6 +486,22 @@
     </footer>
 
 <script>
+    // Mobil hamburger menyu
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.querySelector('.navbar__menu');
+
+    hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        navMenu.classList.toggle('open');
+    });
+
+    navMenu.querySelectorAll('.navbar__link').forEach(link => {
+        link.addEventListener('click', () => {
+            hamburger.classList.remove('active');
+            navMenu.classList.remove('open');
+        });
+    });
+
     // Umumiy skroll-reveal
     const revealEls = document.querySelectorAll('.big-stats__item, .breakdown__card, .chart__col');
     const observer = new IntersectionObserver((entries) => {

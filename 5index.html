@@ -19,6 +19,125 @@
     --amber:#F2B84B;
   }
 
+  * { margin:0; padding:0; box-sizing:border-box; }
+  a { text-decoration:none; color:inherit; }
+  body { font-family:'Inter',sans-serif; }
+
+  /* ===== NAVBAR (main.css o'rniga shu yerda to'liq) ===== */
+  .navbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px 50px;
+    position:sticky;
+    top:0;
+    background:rgba(13,17,23,0.85);
+    backdrop-filter:blur(10px);
+    z-index:200;
+    border-bottom:1px solid var(--line);
+  }
+  .navbar__logo{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:22px;
+    font-weight:700;
+    color:var(--text);
+  }
+  .navbar__logo span{ color:var(--teal); }
+
+  .navbar__menu{
+    list-style:none;
+    display:flex;
+    gap:32px;
+    margin:0;
+    padding:0;
+  }
+  .navbar__link{
+    font-size:15px;
+    font-weight:500;
+    color:var(--text);
+    position:relative;
+    padding-bottom:4px;
+    transition:color .3s ease;
+  }
+  .navbar__link:hover{ color:var(--teal); }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    white-space:nowrap;
+    padding:12px 26px;
+    border-radius:30px;
+    font-size:14px;
+    font-weight:600;
+    border:none;
+    cursor:pointer;
+    font-family:'Inter',sans-serif;
+  }
+  .btn--secondary{
+    background:transparent;
+    color:var(--text);
+    border:1px solid var(--line);
+  }
+
+  /* ===== HAMBURGER MENU (mobil navigatsiya) ===== */
+  .hamburger{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    background:transparent;
+    border:none;
+    cursor:pointer;
+    padding:8px;
+    z-index:300;
+  }
+  .hamburger span{
+    width:24px;
+    height:2px;
+    background:var(--text);
+    border-radius:2px;
+    transition:all .3s ease;
+  }
+  .hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg); background:var(--teal);}
+  .hamburger.active span:nth-child(2){opacity:0;}
+  .hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg); background:var(--teal);}
+
+  @media (max-width: 900px){
+    .hamburger{display:flex;}
+
+    .navbar__menu{
+      list-style:none;
+      display:flex;
+      flex-direction:column;
+      position:fixed;
+      top:0;
+      right:-100%;
+      width:260px;
+      height:100vh;
+      background:var(--ink-2);
+      border-left:1px solid var(--line);
+      padding:100px 40px;
+      gap:28px;
+      transition:right .4s ease;
+      z-index:250;
+      margin:0;
+    }
+    .navbar__menu.open{right:0;}
+
+    .navbar__menu::before{
+      content:'';
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.55);
+      z-index:-1;
+      opacity:0;
+      pointer-events:none;
+      transition:opacity .4s ease;
+    }
+    .navbar__menu.open::before{opacity:1; pointer-events:auto;}
+  }
+</style>
+<style>
   .contact-page{background:var(--ink); color:var(--text); font-family:'Inter',sans-serif;}
 
   @keyframes slideDown{
@@ -212,6 +331,7 @@
   .field input:focus, .field textarea:focus, .field select:focus{
     border-color:var(--teal); box-shadow:0 0 0 3px rgba(45,212,191,.15);
   }
+  .field select option{ background:var(--ink-2); }
 
   .contact-submit{
     background:var(--teal); color:#0D1117; border:none; font-weight:600;
@@ -228,6 +348,12 @@
     animation:fadeUp .4s ease-out forwards;
   }
   .form-success.is-shown{display:flex;}
+
+  .footer{ padding:60px 8vw 30px; border-top:1px solid var(--line); color:var(--text); }
+  .footer__logo{ font-family:'Space Grotesk',sans-serif; font-size:20px; margin-bottom:10px; }
+  .footer__logo span{ color:var(--teal); }
+  .footer__info p{ color:var(--muted); font-size:14px; margin-bottom:6px; }
+  .footer__bottom{ text-align:center; margin-top:30px; color:var(--muted); font-size:13px; }
 
   @media (prefers-reduced-motion: reduce){
     .navbar, .navbar__logo, .contact-hero__eyebrow, .contact-hero h1, .contact-hero p,
@@ -250,6 +376,11 @@
         <li><a href="/5index.html" class="navbar__link" aria-current="page">Aloqa</a></li>
       </ul>
       <button class="btn btn--secondary">Kirish</button>
+      <button class="hamburger" id="hamburger" aria-label="Menyu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
     </nav>
   </header>
 
@@ -379,6 +510,21 @@
   </footer>
 
   <script>
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.querySelector('.navbar__menu');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      navMenu.classList.toggle('open');
+    });
+
+    navMenu.querySelectorAll('.navbar__link').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navMenu.classList.remove('open');
+      });
+    });
+
     const form = document.getElementById('contactForm');
     const success = document.getElementById('formSuccess');
     form.addEventListener('submit', (e) => {
